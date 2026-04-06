@@ -4,7 +4,10 @@
 export const env = {
   NODE_ENV: process.env.NODE_ENV || "development",
   PORT: parseInt(process.env.PORT || "3000", 10),
-  CORS_ORIGIN: process.env.CORS_ORIGIN || "http://localhost:3000",
+  /** Comma-separated browser origins. Default includes Vite dev server + API for local full-stack. */
+  CORS_ORIGIN:
+    process.env.CORS_ORIGIN ||
+    "http://localhost:3000,http://localhost:5173,http://127.0.0.1:5173",
   MONGODB_URI:
     process.env.NODE_ENV === "production"
       ? process.env.MONGODB_URI
@@ -39,6 +42,10 @@ export const env = {
   GOOGLE_MAPS_API_KEY: process.env.GOOGLE_MAPS_API_KEY ?? "",
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID ?? "",
   ENABLE_SOCKET: (process.env.ENABLE_SOCKET || "false").toLowerCase() === "true",
+  FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID ?? "",
+  FIREBASE_CLIENT_EMAIL: process.env.FIREBASE_CLIENT_EMAIL ?? "",
+  /** PEM private key; use \\n for newlines in .env */
+  FIREBASE_PRIVATE_KEY: process.env.FIREBASE_PRIVATE_KEY ?? "",
 } as const;
 
 /** SMS helper (`sendSms`) is “configured” when Twilio creds exist and a from-number is set (SMS or legacy phone). */
@@ -60,3 +67,6 @@ export const isTwilioWhatsAppOtpConfigured = (): boolean =>
 
 export const isS3Configured = (): boolean =>
   Boolean(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY && env.S3_BUCKET);
+
+export const isFirebaseAdminConfigured = (): boolean =>
+  Boolean(env.FIREBASE_PROJECT_ID && env.FIREBASE_CLIENT_EMAIL && env.FIREBASE_PRIVATE_KEY);

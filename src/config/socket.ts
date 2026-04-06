@@ -1,7 +1,7 @@
 import { Server as HttpServer } from "http";
 import { Server as SocketServer, Socket } from "socket.io";
 import { env } from "@/config/env.config";
-import { getAllowedOrigins } from "@/config/cors.utils";
+import { isCorsOriginAllowed } from "@/config/cors.utils";
 import { logger } from "@/config/logger";
 import { verifyToken } from "@/libs/jwt";
 import { registerChatSocketHandlers } from "@/modules/chat/chat.socket";
@@ -23,7 +23,13 @@ export const initializeSocket = (httpServer: HttpServer): SocketServer | null =>
 
   const io = new SocketServer(httpServer, {
     cors: {
-      origin: getAllowedOrigins(),
+      origin: (origin, callback) => {
+        if (isCorsOriginAllowed(origin)) {
+          callback(null, origin ?? true);
+        } else {
+          callback(null, false);
+        }
+      },
       methods: ["GET", "POST"],
       credentials: true,
     },
