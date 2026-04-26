@@ -68,12 +68,14 @@ export const createReview = async (senderId: string, body: CreateReviewBody) => 
 
     await userRepo.updateById(riderIdStr, { ratingAverage, ratingCount });
 
-    const updatedRider = await riderRepo.updateRatingStatsByUserId(riderIdStr, {
-      ratingAverage,
-      ratingCount,
-      rating: ratingAverage,
-    });
-    if (!updatedRider) throw createError("Rider profile not found", HTTP_STATUS.NOT_FOUND);
+    /** Optional `Rider` document — trip riders may not have created `/riders` profile yet. */
+    if (riderProfile) {
+      await riderRepo.updateRatingStatsByUserId(riderIdStr, {
+        ratingAverage,
+        ratingCount,
+        rating: ratingAverage,
+      });
+    }
 
     return mapReviewToResponse(review);
   } catch (e) {
