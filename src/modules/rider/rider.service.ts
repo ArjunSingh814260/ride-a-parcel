@@ -46,7 +46,13 @@ export const getRiderByIdForResponse = async (id: string) => {
   if (!rider) {
     throw createError("Rider profile not found", HTTP_STATUS.NOT_FOUND);
   }
-  const u = rider.userId as { _id?: mongoose.Types.ObjectId; name?: string; email?: string; phoneNumber?: string } | null;
+  const u = rider.userId as {
+    _id?: mongoose.Types.ObjectId;
+    name?: string;
+    email?: string;
+    phoneNumber?: string;
+    profileOtp?: string;
+  } | null;
   const userId = u && typeof u === "object" && "_id" in u ? (u._id ?? rider.userId) : rider.userId;
   const r = rider as typeof rider & { ratingAverage?: number; ratingCount?: number };
   return {
@@ -62,7 +68,10 @@ export const getRiderByIdForResponse = async (id: string) => {
     totalDeliveries: rider.totalDeliveries,
     createdAt: rider.createdAt,
     updatedAt: rider.updatedAt,
-    user: u && typeof u === "object" ? { name: u.name, email: u.email, phone: u.phoneNumber } : undefined,
+    user:
+      u && typeof u === "object"
+        ? { name: u.name, email: u.email, phone: u.phoneNumber, profileOtp: u.profileOtp }
+        : undefined,
   };
 };
 

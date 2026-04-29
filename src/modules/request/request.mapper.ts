@@ -62,6 +62,7 @@ type RiderLean = {
   ratingCount?: number;
   phoneNumber?: string;
   countryCode?: string;
+  profileOtp?: string;
 };
 
 type TripLean = {
@@ -111,6 +112,7 @@ const mapRider = (riderId: Types.ObjectId | RiderLean | null | undefined): Reque
     ...(typeof r.ratingCount === "number" ? { ratingCount: r.ratingCount } : {}),
     ...(r.phoneNumber !== undefined ? { phoneNumber: r.phoneNumber } : {}),
     ...(r.countryCode !== undefined ? { countryCode: r.countryCode } : {}),
+    ...(r.profileOtp !== undefined ? { profileOtp: r.profileOtp } : {}),
   };
 };
 

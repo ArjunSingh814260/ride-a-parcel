@@ -13,11 +13,11 @@ export const findByUserId = (userId: string): Promise<RiderLean | null> =>
 export const findById = (id: string): Promise<RiderLean | null> =>
   Rider.findById(id).lean().exec() as Promise<RiderLean | null>;
 
-export const findByIdWithUser = (id: string): Promise<(RiderLean & { userId: { _id: mongoose.Types.ObjectId; name?: string; email?: string; phoneNumber?: string; isBlocked?: boolean } }) | null> =>
+export const findByIdWithUser = (id: string): Promise<(RiderLean & { userId: { _id: mongoose.Types.ObjectId; name?: string; email?: string; phoneNumber?: string; isBlocked?: boolean; profileOtp?: string } }) | null> =>
   Rider.findById(id)
-    .populate("userId", "name email phoneNumber isBlocked role")
+    .populate("userId", "name email phoneNumber isBlocked role +profileOtp")
     .lean()
-    .exec() as Promise<(RiderLean & { userId: { _id: mongoose.Types.ObjectId; name?: string; email?: string; phoneNumber?: string; isBlocked?: boolean } }) | null>;
+    .exec() as Promise<(RiderLean & { userId: { _id: mongoose.Types.ObjectId; name?: string; email?: string; phoneNumber?: string; isBlocked?: boolean; profileOtp?: string } }) | null>;
 
 export const create = (data: {
   userId: string;

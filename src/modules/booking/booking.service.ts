@@ -173,6 +173,11 @@ export const acceptBookingRequest = async (
   riderId: string,
   bookingId: string
 ): Promise<bookingRepository.BookingLean> => {
+  const ACTIVE_BOOKING_STATUSES = [
+    BOOKING_STATUS.PENDING_PAYMENT,
+    BOOKING_STATUS.CONFIRMED,
+    BOOKING_STATUS.PICKED_UP,
+  ];
   const booking = await bookingRepository.findById(bookingId);
   if (!booking) {
     throw createError("Booking not found", HTTP_STATUS.NOT_FOUND);
@@ -194,6 +199,18 @@ export const acceptBookingRequest = async (
   }
   if (trip.status !== TRIP_STATUS.PUBLISHED) {
     throw createError("Trip is not published", HTTP_STATUS.BAD_REQUEST);
+  }
+
+  const riderHasActiveBooking = await bookingRepository.riderHasAnyActiveBooking(
+    riderId,
+    ACTIVE_BOOKING_STATUSES,
+    bookingId
+  );
+  if (riderHasActiveBooking) {
+    throw createError(
+      "You already have an active booking. Complete it before accepting a new one",
+      HTTP_STATUS.BAD_REQUEST
+    );
   }
 
   const remaining = trip.remainingCapacity;

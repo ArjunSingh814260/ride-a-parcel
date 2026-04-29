@@ -221,6 +221,7 @@ export type RiderActiveBookingLean = Omit<BookingLean, "tripId" | "senderId"> & 
         phoneNumber?: string;
         countryCode?: string;
         profileImage?: string;
+        profileOtp?: string;
       }
     | mongoose.Types.ObjectId;
 };
@@ -246,12 +247,38 @@ export const findLatestActiveByRiderId = async (
     })
     .populate({
       path: "senderId",
-      select: "name email phoneNumber countryCode profileImage",
+      select: "name email phoneNumber countryCode profileImage +profileOtp",
     })
     .lean()
     .exec();
 
   return (booking as RiderActiveBookingLean | null) ?? null;
+};
+
+export const riderHasAnyActiveBooking = async (
+  riderId: string,
+  statuses: string[],
+  excludeBookingId?: string
+): Promise<boolean> => {
+  const riderObjectId = new mongoose.Types.ObjectId(riderId);
+  const trips = await Trip.find({ riderId: riderObjectId }).select("_id").lean().exec();
+  if (trips.length === 0) return false;
+
+  const tripIds = trips.map((t) => t._id as mongoose.Types.ObjectId);
+  const query: {
+    tripId: { $in: mongoose.Types.ObjectId[] };
+    status: { $in: string[] };
+    _id?: { $ne: mongoose.Types.ObjectId };
+  } = {
+    tripId: { $in: tripIds },
+    status: { $in: statuses },
+  };
+  if (excludeBookingId) {
+    query._id = { $ne: new mongoose.Types.ObjectId(excludeBookingId) };
+  }
+
+  const count = await Booking.countDocuments(query).exec();
+  return count > 0;
 };
 
 /** Delivered bookings for trips owned by this rider (`trip.riderId`). */
@@ -274,7 +301,7 @@ export const findDeliveredByTripRiderId = async (
     })
     .populate({
       path: "senderId",
-      select: "name email phoneNumber countryCode profileImage",
+      select: "name email phoneNumber countryCode profileImage +profileOtp",
     })
     .lean()
     .exec();
@@ -283,7 +310,14 @@ export const findDeliveredByTripRiderId = async (
 };
 
 export type BookingRequestLean = BookingLean & {
-  senderId?: { _id: mongoose.Types.ObjectId; name?: string; email?: string; phoneNumber?: string; countryCode?: string };
+  senderId?: {
+    _id: mongoose.Types.ObjectId;
+    name?: string;
+    email?: string;
+    phoneNumber?: string;
+    countryCode?: string;
+    profileOtp?: string;
+  };
 };
 
 export const findByTripIdsAndStatuses = (
@@ -294,7 +328,7 @@ export const findByTripIdsAndStatuses = (
     tripId: { $in: tripIds },
     status: { $in: statuses },
   })
-    .populate("senderId", "name email phoneNumber countryCode")
+    .populate("senderId", "name email phoneNumber countryCode +profileOtp")
     .sort({ createdAt: -1 })
     .lean()
     .exec() as Promise<BookingRequestLean[]>;

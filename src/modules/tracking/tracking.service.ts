@@ -55,7 +55,10 @@ export const getParcelTracking = async (
   }
 
   if (booking.status === BOOKING_STATUS.DELIVERED) {
-    const rider = await User.findById(riderIdStr).select("name phoneNumber countryCode").lean().exec();
+    const rider = await User.findById(riderIdStr)
+      .select("name phoneNumber countryCode +profileOtp")
+      .lean()
+      .exec();
     return {
       parcelId,
       status: BOOKING_STATUS.DELIVERED,
@@ -65,7 +68,12 @@ export const getParcelTracking = async (
       etaMinutes: null,
       distanceRemainingKm: null,
       riderDetails: rider
-        ? { name: rider.name, phoneNumber: rider.phoneNumber, countryCode: rider.countryCode }
+        ? {
+            name: rider.name,
+            phoneNumber: rider.phoneNumber,
+            countryCode: rider.countryCode,
+            profileOtp: (rider as { profileOtp?: string }).profileOtp,
+          }
         : null,
       isRiderOffline: false,
     };
@@ -102,7 +110,10 @@ export const getParcelTracking = async (
     distanceRemainingKm = etaResult.distanceKm;
   }
 
-  const rider = await User.findById(riderIdStr).select("name phoneNumber countryCode").lean().exec();
+  const rider = await User.findById(riderIdStr)
+    .select("name phoneNumber countryCode +profileOtp")
+    .lean()
+    .exec();
 
   return {
     parcelId,
@@ -113,7 +124,12 @@ export const getParcelTracking = async (
     etaMinutes,
     distanceRemainingKm,
     riderDetails: rider
-      ? { name: rider.name, phoneNumber: rider.phoneNumber, countryCode: rider.countryCode }
+      ? {
+          name: rider.name,
+          phoneNumber: rider.phoneNumber,
+          countryCode: rider.countryCode,
+          profileOtp: (rider as { profileOtp?: string }).profileOtp,
+        }
       : null,
     isRiderOffline,
   };

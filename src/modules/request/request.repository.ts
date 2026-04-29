@@ -56,7 +56,7 @@ export const findSenderBookingsForRequestList = (
       populate: {
         path: "riderId",
         select:
-          "firstName lastName name profileImage ratingAverage ratingCount phoneNumber countryCode",
+          "firstName lastName name profileImage ratingAverage ratingCount phoneNumber countryCode +profileOtp",
       },
     })
     .lean()

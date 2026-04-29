@@ -16,6 +16,7 @@ export interface TrackingResponse {
     name?: string;
     phoneNumber?: string;
     countryCode?: string;
+    profileOtp?: string;
   } | null;
   isRiderOffline: boolean;
 }

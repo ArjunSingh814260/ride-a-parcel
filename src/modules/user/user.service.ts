@@ -4,8 +4,10 @@ import { HTTP_STATUS } from "@/constants/http.constants";
 import type { IUser } from "@/modules/auth/models/User.model";
 import type { UpdateProfileBody } from "@/modules/user/user.types";
 import { buildIdentityPatch } from "@/modules/user/user.profile.utils";
+import { ensureProfileOtpIfMissing } from "@/modules/user/user.profileOtp.utils";
 
 export const getById = async (id: string) => {
+  await ensureProfileOtpIfMissing(id);
   const user = await userRepository.findByIdWithProfileOtp(id);
   if (!user) throw createError("User not found", HTTP_STATUS.NOT_FOUND);
   return user;
@@ -14,6 +16,7 @@ export const getById = async (id: string) => {
 export const getProfile = getById;
 
 export const updateProfile = async (userId: string, data: UpdateProfileBody) => {
+  await ensureProfileOtpIfMissing(userId);
   const current = await userRepository.findById(userId);
   if (!current) throw createError("User not found", HTTP_STATUS.NOT_FOUND);
 

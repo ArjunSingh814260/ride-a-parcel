@@ -105,7 +105,7 @@ export const searchTrips = async (query: SearchQuery) => {
     parcelHeight,
   });
 
-  const list = (trips as (TripLean & { riderId?: { name?: string; phoneNumber?: string; countryCode?: string; _id?: unknown } })[]).map(
+  const list = (trips as (TripLean & { riderId?: { name?: string; phoneNumber?: string; countryCode?: string; profileOtp?: string; _id?: unknown } })[]).map(
     (t) => {
       const basePrice = t.price ?? 0;
       const { handlingFee, totalPrice } = computeFeesAndTotal(basePrice);
@@ -115,8 +115,9 @@ export const searchTrips = async (query: SearchQuery) => {
           ? {
               name: (t.riderId as { name?: string }).name ?? "",
               phone: [((t.riderId as { countryCode?: string }).countryCode ?? ""), ((t.riderId as { phoneNumber?: string }).phoneNumber ?? "")].filter(Boolean).join(""),
+              profileOtp: (t.riderId as { profileOtp?: string }).profileOtp ?? "",
             }
-          : { name: "", phone: "" },
+          : { name: "", phone: "", profileOtp: "" },
         rating: null as number | null,
         basePrice,
         handlingFee,
@@ -141,7 +142,9 @@ export const getTripDetails = async (tripId: string) => {
     }
     throw createError("Trip is not published", HTTP_STATUS.BAD_REQUEST);
   }
-  const t = trip as TripLean & { riderId?: { name?: string; phoneNumber?: string; countryCode?: string } };
+  const t = trip as TripLean & {
+    riderId?: { name?: string; phoneNumber?: string; countryCode?: string; profileOtp?: string };
+  };
   const basePrice = t.price ?? 0;
   const { handlingFee, totalPrice } = computeFeesAndTotal(basePrice);
   return {
@@ -160,8 +163,9 @@ export const getTripDetails = async (tripId: string) => {
       ? {
           name: (t.riderId as { name?: string }).name ?? "",
           phone: [((t.riderId as { countryCode?: string }).countryCode ?? ""), ((t.riderId as { phoneNumber?: string }).phoneNumber ?? "")].filter(Boolean).join(""),
+          profileOtp: (t.riderId as { profileOtp?: string }).profileOtp ?? "",
         }
-      : { name: "", phone: "" },
+      : { name: "", phone: "", profileOtp: "" },
     vehicleType: t.vehicleType ?? "standard",
     capacity: t.capacity,
     remainingCapacity: t.remainingCapacity,

@@ -39,6 +39,7 @@ export type RequestRiderSummary = {
   ratingCount?: number;
   phoneNumber?: string;
   countryCode?: string;
+  profileOtp?: string;
 };
 
 export type RequestTripDetail = {

@@ -66,7 +66,7 @@ export const searchPublished = async (
     "remainingCapacity.maxWidth": { $gte: filters.parcelWidth },
     "remainingCapacity.maxHeight": { $gte: filters.parcelHeight },
   })
-    .populate("riderId", "name phoneNumber countryCode isPhoneVerified isBlocked")
+    .populate("riderId", "name phoneNumber countryCode isPhoneVerified isBlocked +profileOtp")
     .lean()
     .exec();
 
@@ -82,7 +82,7 @@ export const searchPublished = async (
 
 export const findPublishedById = (tripId: string): Promise<TripLean | null> =>
   Trip.findOne({ _id: tripId, status: TRIP_STATUS.PUBLISHED })
-    .populate("riderId", "name phoneNumber countryCode")
+    .populate("riderId", "name phoneNumber countryCode +profileOtp")
     .lean()
     .exec() as Promise<TripLean | null>;
 
@@ -120,7 +120,7 @@ export const findPublishedByRiderId = (riderId: string): Promise<TripLean[]> =>
     riderId: new mongoose.Types.ObjectId(riderId),
     status: { $in: [TRIP_STATUS.PUBLISHED, TRIP_STATUS.IN_PROGRESS] },
   })
-    .populate("riderId", "name email profileImage phoneNumber countryCode")
+    .populate("riderId", "name email profileImage phoneNumber countryCode +profileOtp")
     .sort({ publishedAt: -1, createdAt: -1 })
     .lean()
     .exec() as Promise<TripLean[]>;
