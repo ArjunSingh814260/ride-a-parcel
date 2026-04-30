@@ -67,16 +67,16 @@ const verifyPickupOtpBody = () => [
   body("bookingId").notEmpty().isMongoId().withMessage("bookingId must be a valid id"),
   body("otp")
     .notEmpty()
-    .matches(/^\d{5}$/)
-    .withMessage("otp must be exactly 5 digits"),
+    .matches(/^\d{4}$/)
+    .withMessage("otp must be exactly 4 digits"),
 ];
 
 const verifyDeliveryOtpBody = () => [
   body("bookingId").notEmpty().isMongoId().withMessage("bookingId must be a valid id"),
   body("otp")
     .notEmpty()
-    .matches(/^\d{5}$/)
-    .withMessage("otp must be exactly 5 digits"),
+    .matches(/^\d{4}$/)
+    .withMessage("otp must be exactly 4 digits"),
 ];
 
 export const verifyPickupOtpValidation = () => verifyPickupOtpBody();

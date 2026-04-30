@@ -1,5 +1,5 @@
 /**
- * Backfill `User.profileOtp` for accounts that have none (5-digit pickup OTP).
+ * Backfill `User.profileOtp` for accounts that have none (4-digit pickup OTP).
  *
  * Usage:
  *   npm run profile-otp:backfill

@@ -2,7 +2,7 @@ import User from "@/modules/auth/models/User.model";
 import { generateOtp } from "@/utils/otp.generate.utils";
 
 /**
- * Ensures `User.profileOtp` exists (5-digit pickup OTP for parcel handoff).
+ * Ensures `User.profileOtp` exists (4-digit pickup OTP for parcel handoff).
  * Called after successful auth when the user has no code yet (Veriff also sets this on first approval).
  */
 export const ensureProfileOtpIfMissing = async (userId: string): Promise<void> => {

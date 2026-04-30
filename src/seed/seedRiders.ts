@@ -24,8 +24,8 @@ const randomInRange = (min: number, max: number): number =>
 const randomPlate = (): string =>
   Array.from({ length: 7 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789"[Math.floor(Math.random() * 34)]).join("");
 
-/** Deterministic 5-digit pickup `profileOtp` for seed rider index 1–5 → 51001–51005. */
-const profileOtpForSeedRider = (index: number): string => String(51000 + index);
+/** Deterministic 4-digit pickup `profileOtp` for seed rider index 1–5 → 1001–1005. */
+const profileOtpForSeedRider = (index: number): string => String(1000 + index);
 
 const run = async (): Promise<void> => {
   try {
@@ -101,7 +101,7 @@ const run = async (): Promise<void> => {
     }
 
     console.log(
-      `Seeder finished. Created: ${successCount}, existing users profileOtp set (5-digit): ${profileOtpUpdatedCount}`
+      `Seeder finished. Created: ${successCount}, existing users profileOtp set (4-digit): ${profileOtpUpdatedCount}`
     );
   } catch (err) {
     console.error("Seed error:", err);
