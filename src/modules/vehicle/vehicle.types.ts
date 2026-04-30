@@ -1,9 +1,8 @@
 import type mongoose from "mongoose";
-import type { VehicleCategory } from "@/modules/vehicle/vehicle.constants";
 
 export interface IVehicle {
   riderId: mongoose.Types.ObjectId;
-  category: VehicleCategory;
+  category: string;
   brand: string;
   model: string;
   color: string;
@@ -15,7 +14,7 @@ export interface IVehicle {
 }
 
 export type CreateVehicleInput = {
-  category: VehicleCategory;
+  category: string;
   brand: string;
   model: string;
   color: string;
@@ -24,7 +23,7 @@ export type CreateVehicleInput = {
 };
 
 export type UpdateVehicleInput = {
-  category?: VehicleCategory;
+  category?: string;
   brand?: string;
   model?: string;
   color?: string;

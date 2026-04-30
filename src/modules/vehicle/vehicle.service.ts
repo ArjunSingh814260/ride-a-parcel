@@ -3,7 +3,7 @@ import { createError } from "@/utils/appError";
 import { HTTP_STATUS } from "@/constants/http.constants";
 import Vehicle from "@/modules/vehicle/vehicle.model";
 import type { CreateVehicleInput, UpdateVehicleInput, VehicleLean } from "@/modules/vehicle/vehicle.types";
-import { DEFAULT_MAX_VEHICLES_PER_RIDER, REGISTRATION_NUMBER_PATTERN, VEHICLE_CATEGORIES } from "@/modules/vehicle/vehicle.constants";
+import { DEFAULT_MAX_VEHICLES_PER_RIDER, REGISTRATION_NUMBER_PATTERN } from "@/modules/vehicle/vehicle.constants";
 
 const isValidObjectId = (id: string): boolean =>
   mongoose.Types.ObjectId.isValid(id) && new mongoose.Types.ObjectId(id).toString() === id;
@@ -15,7 +15,7 @@ const getMaxVehiclesPerRider = (): number => {
   return parsed;
 };
 
-const normalizeCategory = (category: string): typeof VEHICLE_CATEGORIES[number] => category.trim().toLowerCase() as any;
+const normalizeCategory = (category: string): string => category.trim().toLowerCase();
 
 const normalizeNonEmptyString = (value: unknown): string => {
   if (typeof value !== "string") return "";

@@ -2,15 +2,16 @@ import { body, param } from "express-validator";
 import mongoose from "mongoose";
 import { createError } from "@/utils/appError";
 import { HTTP_STATUS } from "@/constants/http.constants";
-import { VEHICLE_CATEGORIES, REGISTRATION_NUMBER_PATTERN } from "@/modules/vehicle/vehicle.constants";
+import { REGISTRATION_NUMBER_PATTERN } from "@/modules/vehicle/vehicle.constants";
 
 const registrationNumberMessage = `registrationNumber format is invalid`;
 
 export const createVehicleValidation = () => [
   body("category")
     .notEmpty()
-    .isIn(VEHICLE_CATEGORIES)
-    .withMessage(`category must be one of: ${VEHICLE_CATEGORIES.join(", ")}`),
+    .isString()
+    .trim()
+    .withMessage("category is required"),
   body("brand").notEmpty().isString().trim().withMessage("brand is required"),
   body("model").notEmpty().isString().trim().withMessage("model is required"),
   body("color").notEmpty().isString().trim().withMessage("color is required"),
@@ -45,8 +46,10 @@ export const updateVehicleValidation = () => [
     }),
   body("category")
     .optional()
-    .isIn(VEHICLE_CATEGORIES)
-    .withMessage(`category must be one of: ${VEHICLE_CATEGORIES.join(", ")}`),
+    .isString()
+    .trim()
+    .notEmpty()
+    .withMessage("category cannot be empty"),
   body("brand").optional().isString().trim().notEmpty().withMessage("brand cannot be empty"),
   body("model").optional().isString().trim().notEmpty().withMessage("model cannot be empty"),
   body("color").optional().isString().trim().notEmpty().withMessage("color cannot be empty"),

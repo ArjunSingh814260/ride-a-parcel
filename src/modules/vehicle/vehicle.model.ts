@@ -1,6 +1,5 @@
 import mongoose, { Schema, type Model } from "mongoose";
 import type { IVehicle } from "@/modules/vehicle/vehicle.types";
-import { VEHICLE_CATEGORIES } from "@/modules/vehicle/vehicle.constants";
 
 const vehicleSchema = new Schema<IVehicle>(
   {
@@ -11,7 +10,6 @@ const vehicleSchema = new Schema<IVehicle>(
     },
     category: {
       type: String,
-      enum: VEHICLE_CATEGORIES,
       required: true,
     },
     brand: { type: String, required: true, trim: true },
