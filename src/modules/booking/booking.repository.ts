@@ -196,6 +196,7 @@ export const  findBySenderIdAndStatuses = (
     status: { $in: statuses },
   })
     .sort({ createdAt: -1 })
+    .populate("senderId", "name email phoneNumber countryCode profileImage +profileOtp")
     .populate("tripId", "fromLocation toLocation travelDate departureTime arrivalTime riderId")
     .lean()
     .exec() as Promise<BookingLean[]>;
