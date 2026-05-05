@@ -48,3 +48,4 @@ coverage/
 postman/
 .env.example
 frontend/src/constants/firebase-service-account.json
+src/constants/firebase-service-account.json
