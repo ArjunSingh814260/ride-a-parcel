@@ -47,4 +47,4 @@ coverage/
 .cursorrules
 postman/
 .env.example
-frontend/
+frontend/src/constants/firebase-service-account.json
